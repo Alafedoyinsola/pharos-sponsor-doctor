@@ -1,0 +1,24 @@
+{
+  "name": "pharos-sponsor-doctor",
+  "version": "1.0.0",
+  "description": "Preflight guard, fee-attribution diagnostics and pool monitor for Pharos native sponsored (0x53) transactions",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/unit.test.js",
+    "boundary": "node scripts/boundary.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bin": {
+    "psd": "bin/psd.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "ethers": "^6.17.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
