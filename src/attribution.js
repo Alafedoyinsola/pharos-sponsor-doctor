@@ -1,4 +1,4 @@
-import { AbiCoder, getAddress } from 'ethers';
+import { AbiCoder, getAddress, formatEther } from 'ethers';
 import { SPONSOR_EVENT_TOPIC, SPONSORED_TX_TYPE, DEFAULT_GAS_CAP } from './config.js';
 import { hex } from './rpc.js';
 
@@ -52,6 +52,23 @@ export function decodeSponsorLogs(logs) {
     });
 }
 
+/**
+ * Latest sponsor approval event for `user` at or before `toBlock`, searched backwards in
+ * 1,000-block windows (RPC limit). Returns { remaining, block } or null.
+ */
+export async function lastKnownQuota(rpc, sponsor, user, toBlock, windows = 5) {
+  const userTopic = '0x' + user.toLowerCase().replace(/^0x/, '').padStart(64, '0');
+  for (let i = 0, end = toBlock; i < windows && end > 0n; i++, end -= 1000n) {
+    const from = end > 999n ? end - 999n : 0n;
+    const logs = await rpc.call('eth_getLogs', [{ address: sponsor, topics: [SPONSOR_EVENT_TOPIC, userTopic], fromBlock: hex(from), toBlock: hex(end) }]);
+    if (logs.length) {
+      const last = logs[logs.length - 1];
+      return { remaining: decodeSponsorLogs([last])[0].remaining, block: BigInt(last.blockNumber) };
+    }
+  }
+  return null;
+}
+
 /** Likely causes for a rejection, derived from the tx itself. */
 export async function rejectionHints(rpc, t, gasCap = DEFAULT_GAS_CAP) {
   const hints = [];
@@ -62,6 +79,15 @@ export async function rejectionHints(rpc, t, gasCap = DEFAULT_GAS_CAP) {
   const payerCode = await rpc.code(t.payer, hex(BigInt(t.blockNumber) - 1n));
   if (payerCode === '0x') hints.push(`payer ${t.payer} has no contract code (not a sponsor)`);
   if (t.payerData && t.payerData !== '0x') hints.push(`payerData present (${(t.payerData.length - 2) / 2} bytes): check it matches what the sponsor expects for this sender`);
+  // Quota check: compare this request's reservation with the sender's last known remaining quota.
+  if (payerCode !== '0x') {
+    const q = await lastKnownQuota(rpc, t.payer, t.from, BigInt(t.blockNumber) - 1n);
+    if (q) {
+      const reservation = gas * BigInt(t.gasPrice ?? t.maxFeePerGas);
+      if (reservation > q.remaining)
+        hints.unshift(`reservation ${formatEther(reservation)} PHRS (gasLimit × price) exceeds the sender's remaining quota ${formatEther(q.remaining)} PHRS (sponsor event at block ${q.block}): quota exhausted for this request`);
+    }
+  }
   return hints;
 }
 

@@ -1,0 +1,78 @@
+0x1841d64e0150560b57fed05cbc87a6ee6d20fa9164a1ec21902f67b040bb1d59  (https://atlantic.pharosscan.xyz/tx/0x1841d64e0150560b57fed05cbc87a6ee6d20fa9164a1ec21902f67b040bb1d59)
+  type 0x53  block 34793587  status success
+  from 0x3Fe912f79bf236Fc4Be430114efBbbD33Eaeb986
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 60527/100000 @ 1000000000 wei  fee 0.000060527 PHRS
+  sender balance 0.003 PHRS -> 0.003 PHRS (0.0)
+  OUTCOME SPONSORED_OK  paid by: SPONSOR
+  Sponsor approved and paid the fee. Sender balance unchanged.
+  sponsor event: user 0x3Fe912f79bf236Fc4Be430114efBbbD33Eaeb986 period 20803 count 0 reserved 0.0001 PHRS remaining 0.0099 PHRS
+
+0x104e1957616b2e97797e0d938c2d8b07889dbf81f40e8613d8163147bb13a25b  (https://atlantic.pharosscan.xyz/tx/0x104e1957616b2e97797e0d938c2d8b07889dbf81f40e8613d8163147bb13a25b)
+  type 0x53  block 34793623  status success
+  from 0x3Fe912f79bf236Fc4Be430114efBbbD33Eaeb986
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 43792/100000 @ 1000000000 wei  fee 0.000043792 PHRS
+  sender balance 0.003 PHRS -> 0.003 PHRS (0.0)
+  OUTCOME SPONSORED_OK  paid by: SPONSOR
+  Sponsor approved and paid the fee. Sender balance unchanged.
+  sponsor event: user 0x3Fe912f79bf236Fc4Be430114efBbbD33Eaeb986 period 20803 count 1 reserved 0.0001 PHRS remaining 0.0098 PHRS
+
+0xba7c5f3fe7908d7baa4972c9b920ca2713321951beecec0ab5c4cba957fc4063  (https://atlantic.pharosscan.xyz/tx/0xba7c5f3fe7908d7baa4972c9b920ca2713321951beecec0ab5c4cba957fc4063)
+  type 0x53  block 34793638  status success
+  from 0xDeEe3Bff0147A27F7028c232A9124fc1e6661909
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 60527/2000000 @ 1000000000 wei  fee 0.000060527 PHRS
+  sender balance 0.003 PHRS -> 0.003 PHRS (0.0)
+  OUTCOME SPONSORED_OK  paid by: SPONSOR
+  Sponsor approved and paid the fee. Sender balance unchanged.
+  sponsor event: user 0xDeEe3Bff0147A27F7028c232A9124fc1e6661909 period 20803 count 0 reserved 0.002 PHRS remaining 0.008 PHRS
+
+0xf4c3817e2412e8d0f406e6838bf8e92728b350398c3569469cec7ff523b1a89e  (https://atlantic.pharosscan.xyz/tx/0xf4c3817e2412e8d0f406e6838bf8e92728b350398c3569469cec7ff523b1a89e)
+  type 0x53  block 34793649  status failed
+  from 0x41362ec6503bB173bb293038BB78224Fd65f4D9F
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 60242/100000 @ 1000000000 wei  fee 0.000060242 PHRS
+  sender balance 0.003958 PHRS -> 0.003958 PHRS (0.0)
+  OUTCOME SPONSORED_APP_REVERT  paid by: SPONSOR
+  Sponsor approved, but the application reverted. Per protocol rules the revert still consumes sponsor quota and the payer is charged; the sender paid nothing.
+  sponsor event: user 0x41362ec6503bB173bb293038BB78224Fd65f4D9F period 20803 count 2 reserved 0.0001 PHRS remaining 0.0099 PHRS
+
+0x1f89bd2745eb8f89cde60843e5cfea12cd0f773a1907762ca54a703cacb17946  (https://atlantic.pharosscan.xyz/tx/0x1f89bd2745eb8f89cde60843e5cfea12cd0f773a1907762ca54a703cacb17946)
+  type 0x53  block 34793662  status success
+  from 0x3Fe912f79bf236Fc4Be430114efBbbD33Eaeb986
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 43792/100000 @ 1000000000 wei  fee 0.000043792 PHRS
+  sender balance 0.003 PHRS -> 0.003 PHRS (0.0)
+  OUTCOME SPONSORED_OK  paid by: SPONSOR
+  Sponsor approved and paid the fee. Sender balance unchanged.
+  sponsor event: user 0x3Fe912f79bf236Fc4Be430114efBbbD33Eaeb986 period 20803 count 2 reserved 0.0001 PHRS remaining 0.0097 PHRS
+
+0x62a8f33ad34235754f4f7d852fb1e78d195c09fc69eff05a700e4f21a1fabf28  (https://atlantic.pharosscan.xyz/tx/0x62a8f33ad34235754f4f7d852fb1e78d195c09fc69eff05a700e4f21a1fabf28)
+  type 0x53  block 34793709  status success
+  from 0x41362ec6503bB173bb293038BB78224Fd65f4D9F
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 43792/2900000 @ 1000000000 wei  fee 0.000043792 PHRS
+  sender balance 0.003958 PHRS -> 0.003958 PHRS (0.0)
+  OUTCOME SPONSORED_OK  paid by: SPONSOR
+  Sponsor approved and paid the fee. Sender balance unchanged.
+  sponsor event: user 0x41362ec6503bB173bb293038BB78224Fd65f4D9F period 20803 count 3 reserved 0.0029 PHRS remaining 0.007 PHRS
+
+0xc5cfeaf99ab19f03b5a31c89bf46d276ea8452f36c34f8465ffe17752afc0ad9  (https://atlantic.pharosscan.xyz/tx/0xc5cfeaf99ab19f03b5a31c89bf46d276ea8452f36c34f8465ffe17752afc0ad9)
+  type 0x53  block 34793765  status failed
+  from 0x41362ec6503bB173bb293038BB78224Fd65f4D9F
+  to   0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356
+  payer 0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356  payerData 0x
+  gas 34942/8000000 @ 1000000000 wei  fee 0.000034942 PHRS
+  sender balance 0.009158 PHRS -> 0.009123058 PHRS (-0.000034942)
+  OUTCOME REJECTED_SENDER_PAID  paid by: SENDER
+  Sponsor did not cover this transaction, but it was still included on-chain, so the SENDER paid the gas.
+  hint: reservation 0.008 PHRS (gasLimit × price) exceeds the sender's remaining quota 0.007 PHRS (sponsor event at block 34793709): quota exhausted for this request
+  hint: gas limit 8000000 exceeds the 300000 cap; sponsors reserve gasLimit*maxFee against quota
+

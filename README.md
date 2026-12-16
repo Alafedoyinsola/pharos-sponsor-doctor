@@ -21,6 +21,12 @@ Two failure modes cost real money and are hard to see from a receipt, because bo
 
 `psd` decides who paid from **evidence**, not guesses. It reads the sender's balance at block N−1 and N through an archive RPC and reconciles that against `gasUsed × effectiveGasPrice`. The shared vault balance is never used as attribution evidence.
 
+## Evidence
+
+These were confirmed on Atlantic with this tool: sponsored success, an app revert that still consumed quota, an inflated gas limit draining 20% of a quota, a rejection at submission (no fee), a rejection that was included (sender paid), and B controls before and after. See **[evidence/README.md](evidence/README.md)**.
+
+Key finding: the FaucetSponsor has **no fixed gas cap**. It reserves `gasLimit × price` against the sender's per-period quota and rejects once that reservation exceeds what's left. `psd inspect` reads the last on-chain quota and tells you when that's the cause.
+
 ## Install
 
 ```bash
@@ -64,7 +70,7 @@ Checks:
 | `gas-cap` / `gas-low` / `gas-oversized` | gas limit sizing against the estimate and the cap |
 | `sender-exposure` | whether the sender can cover the fee if the sponsor rejects |
 
-Exit code is `2` on `BLOCK`, so it can gate a relayer or CI step. Set the cap with `--gas-cap` or `PSD_GAS_CAP`.
+Exit code is `2` on `BLOCK`, so it can gate a relayer or CI step. The default cap (300,000) is a **local policy**, not a protocol limit. It stops a request from reserving far more quota than it needs. Set it with `--gas-cap` or `PSD_GAS_CAP`.
 
 ### `psd inspect <hash…>`: who paid, and why it failed
 
@@ -148,6 +154,14 @@ It writes `evidence/run-*.json` and `evidence/report-*.md`. These contain:
 - the fee-attribution table
 
 Keys are read from the environment and are never written to disk.
+
+## Scripts for your own accounts
+
+- `scripts/fund.js <phrs>`: split PHRS from A to B and C
+- `scripts/warmup.js`: boundary cases against the FaucetSponsor, writing to `evidence/`
+- `scripts/boundary.js`: the same, against the TargetedSponsor and the reference app with assigned A/B/C quotas
+
+Keys go in `.env` (see `.env.example`), which git ignores.
 
 ## Limits and notes
 
