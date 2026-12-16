@@ -161,7 +161,7 @@ Keys are read from the environment and are never written to disk.
 - `scripts/warmup.js`: boundary cases against the FaucetSponsor, writing to `evidence/`
 - `scripts/boundary.js`: the same, against the TargetedSponsor and the reference app with assigned A/B/C quotas
 
-Keys go in `.env` (see `.env.example`), which git ignores.
+Keys go in `.env` (see `env.example`), which git ignores.
 
 ## Limits and notes
 

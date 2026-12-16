@@ -54,7 +54,7 @@ The per-period quota (period 20803) was 0.01 PHRS per sender.
 ## Reproduce
 
 ```bash
-cp .env.example .env    # put your own A/B/C keys in .env, which git ignores
+cp env.example .env    # put your own A/B/C keys in .env, which git ignores
 node scripts/fund.js 0.003
 node scripts/warmup.js
 node bin/psd.js inspect <hashes...> --md evidence/attribution.md
